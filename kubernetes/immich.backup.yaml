@@ -70,6 +70,7 @@ spec:
                   TIMESTAMP=$(date --utc +%Y%m%dT%H%M%SZ)
                   TARGET_DIRECTORY=/home/nonroot/.local/share/immich-library
                   ARCHIVE_NAME=backup-${TIMESTAMP}.tar.zst
+                  trap 'rm -f "${ARCHIVE_NAME}"' EXIT
                   COMPRESS="zstd --threads=0 -1"
                   AWS_S3_BUCKET="s3://immich-369113523265-ap-northeast-3-an"
 

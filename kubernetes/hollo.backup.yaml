@@ -69,6 +69,7 @@ spec:
                   # メディアファイル（DRIVE_DISK=fs のストレージ）のバックアップ
                   # Postgres 側は CNPG ネイティブバックアップ（WAL アーカイブ + ScheduledBackup、hollo.yaml 参照）に移行済み
                   MEDIA_ARCHIVE_NAME=media-${TIMESTAMP}.tar.zst
+                  trap 'rm -f "${MEDIA_ARCHIVE_NAME}"' EXIT
                   MEDIA_TARGET_DIRECTORY=/home/nonroot/.local/share/hollo-storage
                   COMPRESS="zstd --threads=0 -1"
                   TAR_STATUS=0
