@@ -21,19 +21,26 @@ spec:
             - name: hollo-media-backup
               image: nixos/nix:2.36.0
               imagePullPolicy: IfNotPresent
-              envFrom:
-                - secretRef:
-                    name: aws
               env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: hollo-backup-s3
+                      key: access-key-id
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: hollo-backup-s3
+                      key: secret-access-key
                 - name: AWS_DEFAULT_REGION
                   value: ap-northeast-3
               resources:
                 requests:
                   cpu: 500m
-                  memory: 256Mi
+                  memory: 512Mi
                 limits:
                   cpu: 1000m
-                  memory: 512Mi
+                  memory: 1024Mi
               volumeMounts:
                 - name: storage
                   mountPath: /home/nonroot/.local/share/hollo-storage
@@ -64,7 +71,9 @@ spec:
                   MEDIA_ARCHIVE_NAME=media-${TIMESTAMP}.tar.zst
                   MEDIA_TARGET_DIRECTORY=/home/nonroot/.local/share/hollo-storage
                   COMPRESS="zstd --threads=0 -1"
-                  time tar --create --use-compress-program="${COMPRESS}" --file "${MEDIA_ARCHIVE_NAME}" --directory "${MEDIA_TARGET_DIRECTORY}" .
+                  TAR_STATUS=0
+                  time tar --create --use-compress-program="${COMPRESS}" --file "${MEDIA_ARCHIVE_NAME}" --directory "${MEDIA_TARGET_DIRECTORY}" . || TAR_STATUS=$?
+                  if [ "${TAR_STATUS}" -gt 1 ]; then exit "${TAR_STATUS}"; fi
                   time aws s3 cp --quiet "${MEDIA_ARCHIVE_NAME}" "${AWS_S3_BUCKET}/"
           volumes:
             - name: storage
