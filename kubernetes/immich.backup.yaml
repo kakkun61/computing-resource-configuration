@@ -75,7 +75,11 @@ spec:
                   AWS_S3_BUCKET="s3://immich-369113523265-ap-northeast-3-an"
 
                   echo "${TIMESTAMP}"
-                  time tar --create --use-compress-program="${COMPRESS}" --file "${ARCHIVE_NAME}" --directory "${TARGET_DIRECTORY}" .
+                  # GNU tar の終了コード 1 は「読み取り中にファイルが変化した」ことを示す（2 以上は致命的エラー）
+                  # 稼働中のストレージを読むので 1 は許容する
+                  TAR_STATUS=0
+                  time tar --create --use-compress-program="${COMPRESS}" --file "${ARCHIVE_NAME}" --directory "${TARGET_DIRECTORY}" . || TAR_STATUS=$?
+                  if [ "${TAR_STATUS}" -gt 1 ]; then exit "${TAR_STATUS}"; fi
                   time aws s3 cp --quiet "${ARCHIVE_NAME}" "${AWS_S3_BUCKET}/"
           volumes:
             - name: immich-library

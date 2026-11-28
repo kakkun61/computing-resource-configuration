@@ -72,6 +72,8 @@ spec:
                   trap 'rm -f "${MEDIA_ARCHIVE_NAME}"' EXIT
                   MEDIA_TARGET_DIRECTORY=/home/nonroot/.local/share/hollo-storage
                   COMPRESS="zstd --threads=0 -1"
+                  # GNU tar の終了コード 1 は「読み取り中にファイルが変化した」ことを示す（2 以上は致命的エラー）
+                  # 稼働中のストレージを読むので 1 は許容する
                   TAR_STATUS=0
                   time tar --create --use-compress-program="${COMPRESS}" --file "${MEDIA_ARCHIVE_NAME}" --directory "${MEDIA_TARGET_DIRECTORY}" . || TAR_STATUS=$?
                   if [ "${TAR_STATUS}" -gt 1 ]; then exit "${TAR_STATUS}"; fi
