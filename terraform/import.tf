@@ -59,11 +59,6 @@ import {
 }
 
 import {
-  to = cloudflare_record.argocd
-  id = "aabd6d8c15111c838ff76cafe2831187/9ed6938f9c76f363e715731b4f8055b1"
-}
-
-import {
   to = cloudflare_record.immich
   id = "aabd6d8c15111c838ff76cafe2831187/35cb12726b5070d10afd6eccba453cc9"
 }

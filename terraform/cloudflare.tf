@@ -108,15 +108,6 @@ resource "cloudflare_record" "pdfding" {
   proxied = true
 }
 
-resource "cloudflare_record" "argocd" {
-  zone_id = var.cloudflare_zone_id
-  name    = "argocd"
-  type    = "CNAME"
-  content = "${cloudflare_zero_trust_tunnel_cloudflared.home.id}.cfargotunnel.com"
-  ttl     = 1
-  proxied = true
-}
-
 resource "cloudflare_record" "immich" {
   zone_id = var.cloudflare_zone_id
   name    = "immich"
@@ -365,11 +356,6 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "home" {
   config {
     ingress_rule {
       hostname = "pdfding.${var.domain}"
-      service  = "http://localhost:80"
-    }
-
-    ingress_rule {
-      hostname = "argocd.${var.domain}"
       service  = "http://localhost:80"
     }
 
