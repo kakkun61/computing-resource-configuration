@@ -45,11 +45,6 @@
       };
     };
 
-    xdg.configFile."karabiner/karabiner.json" = {
-      enable = pkgs.stdenv.hostPlatform.isDarwin;
-      source = root + /karabiner/karabiner.json;
-    };
-
     nix = {
       package = pkgs.nix;
       settings = {
