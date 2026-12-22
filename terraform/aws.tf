@@ -243,6 +243,11 @@ resource "aws_iam_user_policy" "terraform_execution" {
   policy = data.aws_iam_policy_document.terraform_execution.json
 }
 
+resource "aws_iam_user_policy_attachment" "terraform_sign_in" {
+  user       = aws_iam_user.terraform.name
+  policy_arn = "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
+}
+
 data "aws_iam_policy_document" "immich_backup_s3" {
   statement {
     sid = "AllowS3BucketListing"

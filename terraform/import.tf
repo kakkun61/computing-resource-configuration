@@ -202,3 +202,8 @@ import {
   to = aws_iam_user.kazuki
   id = "kazuki"
 }
+
+import {
+  to = aws_iam_user_policy_attachment.terraform_sign_in
+  id = "terraform/arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
+}
