@@ -162,6 +162,35 @@ resource "aws_iam_user" "kazuki" {
   name = "kazuki"
 }
 
+resource "aws_iam_user_policy_attachment" "kazuki_change_password" {
+  user       = aws_iam_user.kazuki.name
+  policy_arn = "arn:aws:iam::aws:policy/IAMUserChangePassword"
+}
+
+resource "aws_iam_user_group_membership" "kazuki" {
+  user   = aws_iam_user.kazuki.name
+  groups = [aws_iam_group.administrator.name]
+}
+
+resource "aws_iam_group" "administrator" {
+  name = "administrator"
+}
+
+resource "aws_iam_group_policy_attachment" "administrator_system_administrator" {
+  group      = aws_iam_group.administrator.name
+  policy_arn = "arn:aws:iam::aws:policy/job-function/SystemAdministrator"
+}
+
+resource "aws_iam_group_policy_attachment" "administrator_iam_full_access" {
+  group      = aws_iam_group.administrator.name
+  policy_arn = "arn:aws:iam::aws:policy/IAMFullAccess"
+}
+
+resource "aws_iam_group_policy_attachment" "administrator_sign_in" {
+  group      = aws_iam_group.administrator.name
+  policy_arn = "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
+}
+
 data "aws_iam_policy_document" "terraform_execution" {
   statement {
     sid = "AllowCallerIdentity"
@@ -218,6 +247,7 @@ data "aws_iam_policy_document" "terraform_execution" {
       "iam:GetUserPolicy",
       "iam:ListAccessKeys",
       "iam:ListAttachedUserPolicies",
+      "iam:ListGroupsForUser",
       "iam:ListUserPolicies",
       "iam:ListUserTags",
     ]
@@ -234,10 +264,11 @@ data "aws_iam_policy_document" "terraform_execution" {
     sid = "AllowIamGroupRead"
 
     actions = [
+      "iam:GetGroup",
       "iam:ListAttachedGroupPolicies",
     ]
 
-    resources = ["arn:aws:iam::${var.aws_account_id}:group/administrator"]
+    resources = [aws_iam_group.administrator.arn]
   }
 }
 
@@ -249,11 +280,6 @@ resource "aws_iam_user_policy" "terraform_execution" {
 
 resource "aws_iam_user_policy_attachment" "terraform_sign_in" {
   user       = aws_iam_user.terraform.name
-  policy_arn = "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
-}
-
-resource "aws_iam_group_policy_attachment" "administrator_sign_in" {
-  group      = "administrator"
   policy_arn = "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
 }
 

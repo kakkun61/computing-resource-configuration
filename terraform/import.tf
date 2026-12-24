@@ -207,3 +207,28 @@ import {
   to = aws_iam_user_policy_attachment.terraform_sign_in
   id = "terraform/arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
 }
+
+import {
+  to = aws_iam_group.administrator
+  id = "administrator"
+}
+
+import {
+  to = aws_iam_user_group_membership.kazuki
+  id = "kazuki/administrator"
+}
+
+import {
+  to = aws_iam_group_policy_attachment.administrator_system_administrator
+  id = "administrator/arn:aws:iam::aws:policy/job-function/SystemAdministrator"
+}
+
+import {
+  to = aws_iam_group_policy_attachment.administrator_iam_full_access
+  id = "administrator/arn:aws:iam::aws:policy/IAMFullAccess"
+}
+
+import {
+  to = aws_iam_user_policy_attachment.kazuki_change_password
+  id = "kazuki/arn:aws:iam::aws:policy/IAMUserChangePassword"
+}
