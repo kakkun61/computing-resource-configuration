@@ -21,10 +21,17 @@ spec:
             - name: immich-backup
               image: nixos/nix:2.36.1
               imagePullPolicy: IfNotPresent
-              envFrom:
-                - secretRef:
-                    name: aws
               env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: immich-backup-s3
+                      key: access-key-id
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: immich-backup-s3
+                      key: secret-access-key
                 - name: AWS_DEFAULT_REGION
                   value: ap-northeast-3
               resources:
