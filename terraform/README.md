@@ -9,26 +9,29 @@
 
 ## AWS
 
-### 実行前提
+Region は `ap-northeast-3` を使う。
 
-- Region は `ap-northeast-3` を使う
-- `make plan` / `make apply` を使う
-- `plan` / `apply` は `aws-sso.ps1` を読み込み、`Set-AwsSsoEnv` で AWS 認証情報をセットしてから Terraform を実行する
+`terraform` IAM ユーザーを使うため `aws login --profile terraform` で開いたブラウザーで `terraform` IAM ユーザーとしてサインインする。`make plan` や `make apply` で `terraform` ユーザーが使われるように設定されている。
 
-### 実行手順
+Windows では `make plan.pwsh` / `make apply.pwsh` を使う。
 
-1. `aws login --profile terraform` を実行する
-2. `make init` を実行する
-3. `make plan` を実行する
-4. 問題なければ `make apply` を実行する
+| ユーザー | 用途 |
+|---|---|
+| `terraform` | 普段の `plan` / `apply` 用で、IAM は読み取りだけで、バケット内のファイルには触れない |
+| `kazuki` | IAM の変更とバケットの新規作成を含む `apply` |
 
-### Make 変数
+IAM を変更するときは `kazuki` でログインし、プロファイルを指定して実行する。
 
-- `AWS_PROFILE` の既定値は `terraform`
-- 例: `make plan AWS_PROFILE=default`
+```console
+$ aws login --profile kazuki
+$ AWS_PROFILE=kazuki terraform plan
+$ AWS_PROFILE=kazuki terraform apply
+```
 
-### 補足
+`aws login` はブラウザーでサインイン中のユーザーを使うので、ログイン後に意図したユーザーか確認する。
 
-- `terraform` ユーザーには管理者権限を付けない
-- 手動で実行する場合は `aws-sso.ps1` を読み込み、`Set-AwsSsoEnv` 実行後に Terraform コマンドを実行する
-- IAM は `terraform` ユーザー本体と、そのユーザーに付ける最小権限の inline policy を管理する
+```console
+$ aws sts get-caller-identity --profile kazuki
+```
+
+グループやポリシーを Terraform を通さずに追加しても `plan` には出ないので、IAM の変更は必ず Terraform で行う。
