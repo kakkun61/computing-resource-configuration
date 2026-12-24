@@ -3,6 +3,8 @@ PWSH ?= pwsh
 AWS_PROFILE ?= terraform
 AWS_SSO_SCRIPT ?= ./aws-sso.ps1
 
+export AWS_PROFILE
+
 .PHONY: init fmt validate plan plan.pwsh apply apply.pwsh
 
 init:
