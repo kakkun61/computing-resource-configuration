@@ -182,8 +182,6 @@ data "aws_iam_policy_document" "terraform_execution" {
       "s3:GetBucketVersioning",
       "s3:PutBucketVersioning",
       "s3:GetBucketPolicy",
-      "s3:PutBucketPolicy",
-      "s3:DeleteBucketPolicy",
       "s3:GetBucketTagging",
       "s3:PutBucketTagging",
       "s3:DeleteBucketTagging",
@@ -199,41 +197,47 @@ data "aws_iam_policy_document" "terraform_execution" {
       "s3:GetBucketOwnershipControls",
       "s3:PutBucketOwnershipControls",
       "s3:DeleteBucketOwnershipControls",
+      "s3:GetAccelerateConfiguration",
+      "s3:GetBucketAcl",
+      "s3:GetBucketCORS",
+      "s3:GetBucketLogging",
+      "s3:GetBucketObjectLockConfiguration",
+      "s3:GetBucketRequestPayment",
+      "s3:GetBucketWebsite",
+      "s3:GetReplicationConfiguration",
     ]
 
     resources = [aws_s3_bucket.immich_backup.arn, aws_s3_bucket.hollo_backup.arn]
   }
 
   statement {
-    sid = "AllowS3ObjectManagement"
-
-    actions = [
-      "s3:GetObject",
-      "s3:PutObject",
-      "s3:DeleteObject",
-      "s3:ListBucketMultipartUploads",
-      "s3:AbortMultipartUpload",
-      "s3:ListMultipartUploadParts",
-      "s3:ListBucket",
-    ]
-
-    resources = ["${aws_s3_bucket.immich_backup.arn}/*", "${aws_s3_bucket.hollo_backup.arn}/*"]
-  }
-
-  statement {
-    sid = "AllowTerraformUserManagement"
+    sid = "AllowIamUserRead"
 
     actions = [
       "iam:GetUser",
+      "iam:GetUserPolicy",
       "iam:ListAccessKeys",
+      "iam:ListAttachedUserPolicies",
       "iam:ListUserPolicies",
-      "iam:PutUserPolicy",
-      "iam:DeleteUserPolicy",
-      "iam:CreateAccessKey",
-      "iam:DeleteAccessKey",
+      "iam:ListUserTags",
     ]
 
-    resources = [aws_iam_user.terraform.arn]
+    resources = [
+      aws_iam_user.terraform.arn,
+      aws_iam_user.immich_backup.arn,
+      aws_iam_user.hollo_backup.arn,
+      aws_iam_user.kazuki.arn,
+    ]
+  }
+
+  statement {
+    sid = "AllowIamGroupRead"
+
+    actions = [
+      "iam:ListAttachedGroupPolicies",
+    ]
+
+    resources = ["arn:aws:iam::${var.aws_account_id}:group/administrator"]
   }
 }
 
@@ -245,6 +249,11 @@ resource "aws_iam_user_policy" "terraform_execution" {
 
 resource "aws_iam_user_policy_attachment" "terraform_sign_in" {
   user       = aws_iam_user.terraform.name
+  policy_arn = "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
+}
+
+resource "aws_iam_group_policy_attachment" "administrator_sign_in" {
+  group      = "administrator"
   policy_arn = "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
 }
 
