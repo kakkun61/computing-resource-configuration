@@ -3,6 +3,7 @@ version: "0.2"
 language: en
 words:
   - ahci
+  - amqp
   - antialiasing
   - archiver
   - aspmx
@@ -15,6 +16,7 @@ words:
   - awscli
   - barmancloud
   - bashmarks
+  - beatworker
   - bsky
   - btop
   - buildx
@@ -140,6 +142,7 @@ words:
   - tomnomnom
   - traefik
   - treefmt
+  - trixie
   - usbhid
   - usbip
   - valkey

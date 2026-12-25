@@ -1,0 +1,66 @@
+# オリジナルは https://github.com/makeplane/helm-charts/blob/master/charts/plane-ce/values.yaml
+
+planeVersion: v1.5.1
+
+ingress:
+  appHost: "task.kakkun61.com"
+  ingressClass: "traefik"
+
+ssl:
+  externalTermination: true
+
+external_secrets:
+  # SECRET_KEY・LIVE_SERVER_SECRET_KEY
+  app_keys_existingSecret: app-keys
+  # DATABASE_URL・REDIS_URL・AMQP_URL
+  app_env_existingSecret: app-env
+  # RABBITMQ_DEFAULT_USER・RABBITMQ_DEFAULT_PASS
+  rabbitmq_existingSecret: rabbitmq
+
+env:
+  requireExplicitSecrets: true
+
+postgres:
+  local_setup: false
+
+redis:
+  storageClass: local-path
+  volumeSize: 1Gi
+  nodeSelector: &nodeSelector
+    kubernetes.io/arch: amd64
+
+rabbitmq:
+  storageClass: local-path
+  volumeSize: 1Gi
+  nodeSelector: *nodeSelector
+
+# 添付ファイルの保存先
+# root_password は未指定だと初回インストール時にランダムな値が生成され、以降も維持される
+minio:
+  storageClass: local-path
+  volumeSize: 10Gi
+  nodeSelector: *nodeSelector
+  anonymous_object_read: false
+  env:
+    minio_endpoint_ssl: true
+
+web:
+  nodeSelector: *nodeSelector
+
+space:
+  nodeSelector: *nodeSelector
+
+admin:
+  nodeSelector: *nodeSelector
+
+live:
+  nodeSelector: *nodeSelector
+
+api:
+  nodeSelector: *nodeSelector
+
+worker:
+  nodeSelector: *nodeSelector
+
+beatworker:
+  nodeSelector: *nodeSelector

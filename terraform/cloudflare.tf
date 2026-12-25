@@ -144,6 +144,15 @@ resource "cloudflare_dns_record" "filestash" {
   proxied = true
 }
 
+resource "cloudflare_dns_record" "task" {
+  zone_id = var.cloudflare_zone_id
+  name    = "task.${var.domain}"
+  type    = "CNAME"
+  content = "${cloudflare_zero_trust_tunnel_cloudflared.home.id}.cfargotunnel.com"
+  ttl     = 1
+  proxied = true
+}
+
 resource "cloudflare_dns_record" "immich_local" {
   zone_id = var.cloudflare_zone_id
   name    = "immich.local.${var.domain}"
@@ -382,6 +391,11 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "home" {
 
       {
         hostname = "filestash.${var.domain}"
+        service  = "http://localhost:80"
+      },
+
+      {
+        hostname = "task.${var.domain}"
         service  = "http://localhost:80"
       },
 

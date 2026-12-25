@@ -1,0 +1,57 @@
+# 事前に Secret を作っておく（パスワードは URL に埋め込むので、記号を含まない 16 進数にする）
+#
+#   kubectl create namespace plane
+#   db_password=$(openssl rand -hex 32)
+#   mq_password=$(openssl rand -hex 32)
+#   kubectl create secret generic database-auth --namespace plane --type kubernetes.io/basic-auth \
+#     --from-literal username=plane \
+#     --from-literal password="$db_password"
+#   kubectl create secret generic rabbitmq --namespace plane \
+#     --from-literal RABBITMQ_DEFAULT_USER=plane \
+#     --from-literal RABBITMQ_DEFAULT_PASS="$mq_password"
+#   kubectl create secret generic app-env --namespace plane \
+#     --from-literal DATABASE_URL="postgresql://plane:$db_password@database-rw:5432/plane" \
+#     --from-literal REDIS_URL="redis://plane-redis:6379/" \
+#     --from-literal AMQP_URL="amqp://plane:$mq_password@plane-rabbitmq:5672/"
+#   kubectl create secret generic app-keys --namespace plane \
+#     --from-literal SECRET_KEY="$(openssl rand -hex 32)" \
+#     --from-literal LIVE_SERVER_SECRET_KEY="$(openssl rand -hex 32)"
+#
+# SECRET_KEY は DB 内の設定値の暗号化にも使われるので、運用開始後は変更しないこと
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: plane
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: database
+  namespace: plane
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:15.20-system-trixie
+  storage:
+    storageClass: local-path
+    size: 5Gi
+  affinity:
+    nodeSelector:
+      kubernetes.io/hostname: gmk
+  bootstrap:
+    initdb:
+      database: plane
+      owner: plane
+      secret:
+        name: database-auth
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: plane
+  namespace: kube-system
+spec:
+  repo: https://helm.plane.so/
+  chart: plane-ce
+  version: "1.9.4"
+  targetNamespace: plane
+  valuesContent: |-
