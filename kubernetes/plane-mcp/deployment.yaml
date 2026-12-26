@@ -1,0 +1,135 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: plane-mcp
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: plane-mcp
+  namespace: plane-mcp
+spec:
+  rules:
+    - host: plane-mcp.kakkun61.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plane-mcp
+                port:
+                  number: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: plane-mcp
+  namespace: plane-mcp
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: plane-mcp
+---
+# OAuth の署名鍵と、接続済みクライアントの情報を保存する領域
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: plane-mcp
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+  storageClassName: local-path
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-mcp
+  namespace: plane-mcp
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: plane-mcp
+  template:
+    metadata:
+      labels:
+        app: plane-mcp
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: plane-mcp
+          image: ghcr.io/kakkun61/plane-mcp:release-plane-mcp-2026-12-26-01
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            # GITHUB_CLIENT_ID・GITHUB_CLIENT_SECRET・PLANE_API_KEY
+            - secretRef:
+                name: env
+          env:
+            - name: HOME
+              value: /tmp
+            # mcp-auth-proxy
+            # 参考：https://sigbit.github.io/mcp-auth-proxy/docs/configuration
+            - name: EXTERNAL_URL
+              value: "https://plane-mcp.kakkun61.com"
+            - name: NO_AUTO_TLS
+              value: "true"
+            - name: LISTEN
+              value: ":8080"
+            - name: DATA_PATH
+              value: /data
+            - name: GITHUB_ALLOWED_USERS
+              value: "kakkun61"
+            # plane-mcp-server
+            - name: PLANE_BASE_URL
+              value: "https://task.kakkun61.com"
+            - name: PLANE_WORKSPACE_SLUG
+              value: "home"
+            - name: LOG_PAYLOADS
+              value: "false"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 60
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data

@@ -12,10 +12,16 @@ updates:
       - /kubernetes
       - /kubernetes/hollo-international-fixed-calendar
       - /kubernetes/mixi2-international-fixed-calendar
+      - /kubernetes/plane-mcp
     schedule:
       interval: weekly
     ignore:
       - dependency-name: "*international-fixed-calendar"
+      - dependency-name: "*plane-mcp"
+  - package-ecosystem: pip
+    directory: /kubernetes/plane-mcp
+    schedule:
+      interval: weekly
   - package-ecosystem: terraform
     directory: /terraform
     schedule:

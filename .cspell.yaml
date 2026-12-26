@@ -127,6 +127,7 @@ words:
   - shellcheck
   - shlvl
   - showdirtystate
+  - sigbit
   - signup
   - socat
   - spacebar

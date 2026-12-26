@@ -153,6 +153,15 @@ resource "cloudflare_dns_record" "task" {
   proxied = true
 }
 
+resource "cloudflare_dns_record" "plane_mcp" {
+  zone_id = var.cloudflare_zone_id
+  name    = "plane-mcp.${var.domain}"
+  type    = "CNAME"
+  content = "${cloudflare_zero_trust_tunnel_cloudflared.home.id}.cfargotunnel.com"
+  ttl     = 1
+  proxied = true
+}
+
 resource "cloudflare_dns_record" "immich_local" {
   zone_id = var.cloudflare_zone_id
   name    = "immich.local.${var.domain}"
@@ -396,6 +405,11 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "home" {
 
       {
         hostname = "task.${var.domain}"
+        service  = "http://localhost:80"
+      },
+
+      {
+        hostname = "plane-mcp.${var.domain}"
         service  = "http://localhost:80"
       },
 
