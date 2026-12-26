@@ -29,6 +29,7 @@ words:
   - cloudflared
   - cloudnative
   - cnpg
+  - coredns
   - cpuset
   - defterm
   - dircolors
@@ -41,6 +42,7 @@ words:
   - dotenv
   - doujin
   - earthdistance
+  - emptydir
   - enableexit
   - errexit
   - esac
@@ -49,6 +51,7 @@ words:
   - filestash
   - fmask
   - frontmost
+  - fstype
   - ghcman
   - ghcup
   - gnumake
@@ -85,6 +88,7 @@ words:
   - miniflux
   - mixi
   - mktemp
+  - mountpoints
   - mrmn
   - msys
   - mtgto
@@ -113,12 +117,14 @@ words:
   - pkgs
   - popd
   - poshdotenv
+  - poweroff
   - psake
   - psscriptanalyzer
   - pueue
   - pushd
   - pwsh
   - pythonioencoding
+  - raspberrypi
   - resolv
   - ricty
   - sdhci
@@ -136,6 +142,7 @@ words:
   - sslmode
   - stdenv
   - substituters
+  - svclb
   - syncthing
   - tailnet
   - tensorchord
@@ -144,6 +151,7 @@ words:
   - traefik
   - treefmt
   - trixie
+  - uncordon
   - usbhid
   - usbip
   - valkey
