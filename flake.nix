@@ -32,7 +32,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     files = {
-      url = "github:mightyiam/files";
+      # 一時的に af69023 のひとつ前に固定する
+      # af69023 以降は source にパス型の値を渡すと nix flake check が失敗する
+      url = "github:mightyiam/files/bba0232d5a5d563dbef40b998562a296caf45e9e";
       flake = false;
     };
     git = {

@@ -53,6 +53,7 @@ words:
   - fedify
   - filestash
   - fmask
+  - fourmolu
   - frontmost
   - fstype
   - genproto

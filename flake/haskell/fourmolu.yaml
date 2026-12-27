@@ -1,0 +1,24 @@
+# 順番は公式サイト記載の順 https://fourmolu.github.io/config/
+indentation: 2
+column-limit: none
+function-arrows: leading
+comma-style: leading
+import-export-style: leading
+import-grouping: by-scope
+indent-wheres: true
+record-brace-space: true
+newlines-between-decls: 1
+haddock-style: single-line
+haddock-style-module: null
+haddock-location-signature: auto
+let-style: mixed
+in-style: left-align
+if-style: indented
+single-constraint-parens: never
+single-deriving-parens: never
+sort-constraints: false
+sort-derived-classes: false
+sort-deriving-clauses: false
+trailing-section-operators: true
+unicode: never
+respectful: false
