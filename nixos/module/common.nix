@@ -32,7 +32,8 @@
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKnIZjps96Vpmy8+pTrVd66RQ42j8824yn46VNDi8Z0T kazuki@surface"
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIYKn5BYliQQrc/jCiTmUmnNY9v19T6fFhBbAikQUWg+ kazuki@GTPC22011"
           ];
-        in {
+        in
+        {
           kazuki = {
             group = "wheel";
             extraGroups = [ "dialout" ];
@@ -57,7 +58,10 @@
 
     security.sudo.extraRules = [
       {
-        users = [ "kazuki" "rescue" ];
+        users = [
+          "kazuki"
+          "rescue"
+        ];
         commands = [
           {
             command = "ALL";

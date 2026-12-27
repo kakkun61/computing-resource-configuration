@@ -31,7 +31,9 @@ words:
   - cnpg
   - coredns
   - cpuset
+  - crds
   - defterm
+  - dialout
   - dircolors
   - direnv
   - distroless
@@ -47,11 +49,13 @@ words:
   - errexit
   - esac
   - extglob
+  - fedidb
   - fedify
   - filestash
   - fmask
   - frontmost
   - fstype
+  - genproto
   - ghcman
   - ghcup
   - gnumake
@@ -61,7 +65,9 @@ words:
   - googlecode
   - googledomains
   - googlehosted
+  - gtpc
   - hatenablog
+  - healthz
   - histappend
   - ignoreboth
   - ignoreeof
@@ -75,6 +81,7 @@ words:
   - kakkun
   - karabiner
   - kazuki
+  - kubeconfig
   - kubernetescrd
   - lastexitcode
   - lessopen
@@ -85,8 +92,10 @@ words:
   - maihama
   - mattn
   - mdns
+  - mightyiam
   - miniflux
   - mixi
+  - mixigroup
   - mktemp
   - mountpoints
   - mrmn
@@ -111,6 +120,7 @@ words:
   - pdfding
   - pgpassword
   - pgsslmode
+  - phanpy
   - pids
   - pinentry
   - pipefail
@@ -145,6 +155,7 @@ words:
   - svclb
   - syncthing
   - tailnet
+  - taskschd
   - tensorchord
   - thefuck
   - tomnomnom
@@ -158,9 +169,11 @@ words:
   - vchord
   - vectorchord
   - vfat
+  - vhci
   - virtualisation
   - vxlan
   - websecure
+  - winget
   - xcape
   - xhci
   - xtrace
@@ -180,6 +193,7 @@ ignoreWords:
   - 65G6OB3
   - LJ46OVA
   - BT5JQQH
+  - apiv
 ignoreRegExpList:
   - "[a-zA-Z0-9]{15,}"
 ignorePaths:
@@ -189,6 +203,8 @@ ignorePaths:
   - .gitignore
   - .gitmodules
   - coding-agent
+  - go.mod
+  - go.sum
   - home/aqua-skk
   - home/git/.gitconfig
   - home/karabiner
