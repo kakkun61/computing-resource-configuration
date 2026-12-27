@@ -1,8 +1,12 @@
 # 計算リソース設定集
 
-# coding-agent
+## coding-agent
 
-コーディングエージェントの（今は）skill だけ
+コーディングエージェント用の設定とか
+
+## flake
+
+Nix Flake モジュール
 
 ## home
 
