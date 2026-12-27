@@ -31,6 +31,10 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    files = {
+      url = "github:mightyiam/files";
+      flake = false;
+    };
     git = {
       url = "git+https://github.com/git/git";
       flake = false;
@@ -57,11 +61,13 @@
       { config, ... }:
       {
         imports = [
+          flake-parts.flakeModules.flakeModules
           flake-parts.flakeModules.modules
           treefmt-nix.flakeModule
           cspell-nix.flakeModule
           ./home/flake-module.nix
           ./nixos/flake-module.nix
+          ./flake/flake-module.nix
         ];
         systems = nixpkgs.lib.systems.flakeExposed;
         perSystem =
@@ -100,6 +106,7 @@
           modules = {
             homeManager = config.flake.homeModules;
             nixos = config.flake.nixosModules;
+            flake = config.flake.flakeModules;
           };
         };
       }

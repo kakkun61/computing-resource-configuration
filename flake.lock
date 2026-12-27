@@ -49,6 +49,22 @@
         "type": "github"
       }
     },
+    "files": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797912740,
+        "narHash": "sha256-6v9Y9hk1lCrswz8n4PKBtbAjlJ7HawLnN+6I3vXaAmQ=",
+        "owner": "mightyiam",
+        "repo": "files",
+        "rev": "2b0bc11cbf4ca2d0ebad799eceb2468b60f79228",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mightyiam",
+        "repo": "files",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -245,6 +261,7 @@
     "root": {
       "inputs": {
         "cspell-nix": "cspell-nix",
+        "files": "files",
         "flake-parts": "flake-parts",
         "git": "git",
         "home-manager": "home-manager",
