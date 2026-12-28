@@ -41,7 +41,7 @@ jobs:
       - name: Get Plane version
         id: plane
         run: |
-          version=$(sed -nE 's/^FROM .*:(v[0-9.]+)$/\1/p' kubernetes/plane-web/Dockerfile)
+          version=$(sed -nE 's/^FROM .*:(v[0-9.]+)(-custom\.[0-9]+)?$/\1/p' kubernetes/plane-web/Dockerfile)
           test -n "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
