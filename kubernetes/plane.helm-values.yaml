@@ -45,6 +45,9 @@ minio:
     minio_endpoint_ssl: true
 
 web:
+  # plane-web/README.md を参照
+  # タグには planeVersion が使われるので、planeVersion を変える前にイメージを作っておく
+  image: ghcr.io/kakkun61/plane-web
   nodeSelector: *nodeSelector
 
 space:
