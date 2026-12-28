@@ -3,6 +3,7 @@
 [Plane](../plane.template.yaml) の web のイメージに次の変更を加えたもの。
 
 - コメント欄の Enter を改行、Ctrl/⌘+Enter を確定にする
+- 空の入力欄で日本語を入力すると 1 文字目が勝手に確定される不具合を直す
 - Caddy のレート制限を緩和する
 
 ## コメント欄のキー操作
@@ -12,6 +13,7 @@
 これを `Dockerfile` の `FROM` に使う。
 
 [makeplane/plane#9081](https://github.com/makeplane/plane/pull/9081) を含む版が出たら、`FROM` を公式イメージ `docker.io/makeplane/plane-frontend` に戻し、Plane の設定で確定のキーを選ぶ。
+ただし、1 文字目が確定される不具合は #9081 では直らないので、公式イメージで直っていることも確かめる。
 
 ## レート制限
 
