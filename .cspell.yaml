@@ -20,6 +20,7 @@ words:
   - bsky
   - btop
   - buildx
+  - caddyfile
   - cachix
   - cfargotunnel
   - chcp
@@ -91,6 +92,7 @@ words:
   - linkheader
   - macskk
   - maihama
+  - makeplane
   - mattn
   - mdns
   - mightyiam
