@@ -1,4 +1,4 @@
-FROM ghcr.io/sigbit/mcp-auth-proxy:2.11.5
+FROM ghcr.io/sigbit/mcp-auth-proxy:v2.12.0
 
 COPY requirements.txt /tmp/requirements.txt
 
